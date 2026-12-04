@@ -1,0 +1,31 @@
+# SCE 672 Phase 5 - one run: bearings at the start and at s = D_r/2 (half the measured range).
+
+run:
+  dx_m: 0.115            # K2: D_r = r + dx; ToF 15 mm, camera 130 mm behind the front guard
+  frames_per_burst: 200  # steps 1 and 2: pictures with all three tags
+
+camera:
+  calibration_file: camera_calibration.yaml   # Phase 4 calibration (640x360), scaled to 720p
+  tag_family: tag36h11
+
+motion:
+  max_speed_mps: 0.10
+  accel_mps2: 0.15
+  decel_mps2: 0.10
+  min_speed_mps: 0.02
+  stop_tolerance_m: 0.003
+  control_rate_hz: 20
+  settle_timeout_s: 3
+  odom_timeout_s: 1.0
+  stationary_linear_mps: 0.01
+  stationary_angular_radps: 0.06
+
+topics:
+  wheel_topic: joint_states_p
+  image_topic: camera/image_color
+  tof_topic: range_0
+  cmd_topic: cmd_vel
+  engage_service: engage_wheels   # wheel motors on before step 1, off at s
+
+output:
+  results_dir: ~/ros2_ws/src/phase5/results

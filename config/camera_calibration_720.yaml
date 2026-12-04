@@ -1,0 +1,57 @@
+# Phase 4 (Phase 3) calibration scaled x2 to the 1280x720 stream, for the driver's camera_info.
+# The Phase 5 code reads camera_calibration.yaml and scales it to the picture it receives.
+image_width: 1280
+image_height: 720
+camera_name: robomaster_camera
+distortion_model: plumb_bob
+camera_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 630.181643652709
+  - 0.0
+  - 635.0354838400959
+  - 0.0
+  - 630.7276437893654
+  - 360.6892063420736
+  - 0.0
+  - 0.0
+  - 1.0
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data:
+  - -0.09509737248650244
+  - 0.08578819583335243
+  - -0.0008669601108474344
+  - -0.0002591371783731251
+  - -0.06841129319307336
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+projection_matrix:
+  rows: 3
+  cols: 4
+  data:
+  - 630.181643652709
+  - 0.0
+  - 635.0354838400959
+  - 0.0
+  - 0.0
+  - 630.7276437893654
+  - 360.6892063420736
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
